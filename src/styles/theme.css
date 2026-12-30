@@ -1,5 +1,77 @@
 @custom-variant dark (&:is(.dark *));
 
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("/fonts/cormorant-garamond-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/dm-sans-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-500-latin.woff2") format("woff2");
+}
+
+@keyframes editorialFadeSlide {
+  from {
+    opacity: 0.01;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes roleTickIn {
+  from {
+    transform: translateY(4px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-editorial-fade {
+  animation: editorialFadeSlide 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-role-tick {
+  animation: roleTickIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-editorial-fade,
+  .animate-role-tick {
+    animation: none;
+  }
+}
+
+main > section:not(#home) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
 :root {
   --font-size: 16px;
 
@@ -10,7 +82,7 @@
   --ink: #25251f;
   --ink-muted: #5a574e;
   --olive: #555c43;
-  --bronze: #a17c52;
+  --bronze: #7b5832;
   --taupe: #b8ad9b;
 
   --background: #f4f0e6;
@@ -25,7 +97,7 @@
   --secondary-foreground: #25251f;
   --muted: #ebe4d5;
   --muted-foreground: #625e54;
-  --accent: #a17c52;
+  --accent: #7b5832;
   --accent-foreground: #f4f0e6;
   --destructive: #9b2c2c;
   --destructive-foreground: #f4f0e6;

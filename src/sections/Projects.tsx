@@ -1,30 +1,20 @@
-import { motion, useInView, useReducedMotion } from "motion/react";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { ExternalLink, Github, ChevronDown, ChevronUp } from "lucide-react";
 import { portfolioData, type ProjectItem } from "../data/portfolioData";
 
 function FeatureProjectRow({
   project,
   index,
-  isInView,
-  prefersReducedMotion,
 }: {
   project: ProjectItem;
   index: number;
-  isInView: boolean;
-  prefersReducedMotion: boolean | null;
 }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const reverse = index % 2 === 1;
   const num = `0${index + 1}`;
 
   return (
-    <motion.article
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.45, delay: index * 0.08 }}
-      className="py-10 md:py-12 border-t border-[#B8AD9B]/60 dark:border-[#36322A]"
-    >
+    <article className="py-10 md:py-12 border-t border-[#B8AD9B]/60 dark:border-[#36322A]">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Clean Editorial Frame (no overlays covering image) */}
         <div className={`lg:col-span-7 ${reverse ? "lg:order-2" : ""}`}>
@@ -32,6 +22,8 @@ function FeatureProjectRow({
             <div className="aspect-[16/10] w-full overflow-hidden bg-[#E8E0D0] dark:bg-[#26231D] border border-[#B8AD9B]/50 dark:border-[#36322A]">
               <img
                 src={project.image}
+                srcSet={project.imageSrcSet}
+                sizes="(max-width: 1023px) 92vw, 664px"
                 alt={`${project.title} — ${project.category} web application screenshot`}
                 width={1280}
                 height={800}
@@ -46,7 +38,7 @@ function FeatureProjectRow({
         {/* Spec & Architecture Narrative */}
         <div className={`lg:col-span-5 ${reverse ? "lg:order-1" : ""}`}>
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#B8AD9B]/50 dark:border-[#36322A]">
-            <span className="font-mono-meta text-xs uppercase tracking-[0.2em] text-[#A17C52] dark:text-[#C49B6C]">
+            <span className="font-mono-meta text-xs uppercase tracking-[0.2em] text-[#7B5832] dark:text-[#C49B6C]">
               {num} · {project.roleType}
             </span>
             <span className="font-mono-meta text-[11px] uppercase tracking-[0.14em] text-[#555C43] dark:text-[#8B9474]">
@@ -92,7 +84,7 @@ function FeatureProjectRow({
               <div className="mt-3 p-5 bg-[#E8E0D0]/55 dark:bg-[#211F1A] border border-[#B8AD9B]/60 dark:border-[#36322A] space-y-4">
                 {project.problem && (
                   <div>
-                    <p className="font-mono-meta text-[11px] uppercase tracking-[0.18em] text-[#A17C52] dark:text-[#C49B6C] mb-1">
+                    <p className="font-mono-meta text-[11px] uppercase tracking-[0.18em] text-[#7B5832] dark:text-[#C49B6C] mb-1">
                       Problem
                     </p>
                     <p className="text-sm text-[#25251F] dark:text-[#EFEAE0] leading-relaxed">
@@ -120,7 +112,7 @@ function FeatureProjectRow({
                 href={project.liveLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Visit ${project.title} live website (opens in a new tab)`}
+                aria-label={`Live Site — ${project.title} (opens in a new tab)`}
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#25251F] dark:bg-[#EFEAE0] text-[#F4F0E6] dark:text-[#181714] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#555C43] dark:hover:bg-[#C49B6C] transition-colors"
               >
                 <span>Live Site</span>
@@ -132,7 +124,7 @@ function FeatureProjectRow({
                 href={project.githubLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`View ${project.title} source code on GitHub (opens in a new tab)`}
+                aria-label={`Source Code — ${project.title} on GitHub (opens in a new tab)`}
                 className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#25251F]/30 dark:border-[#EFEAE0]/30 text-[#25251F] dark:text-[#EFEAE0] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#E8E0D0] dark:hover:bg-[#26231D] transition-colors"
               >
                 <Github className="w-3.5 h-3.5" aria-hidden="true" />
@@ -142,7 +134,7 @@ function FeatureProjectRow({
           </div>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }
 
@@ -165,6 +157,8 @@ function IndexProjectCard({
             <div className="aspect-[16/10] w-full overflow-hidden bg-[#E8E0D0] dark:bg-[#26231D]">
               <img
                 src={project.image}
+                srcSet={project.imageSrcSet}
+                sizes="(max-width: 1023px) 92vw, 567px"
                 alt={`${project.title} — ${project.category} web application screenshot`}
                 width={1280}
                 height={800}
@@ -177,7 +171,7 @@ function IndexProjectCard({
 
           <div className="lg:col-span-6 flex flex-col">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#B8AD9B]/45 dark:border-[#36322A]">
-              <span className="font-mono-meta text-xs uppercase tracking-[0.18em] text-[#A17C52] dark:text-[#C49B6C]">
+              <span className="font-mono-meta text-xs uppercase tracking-[0.18em] text-[#7B5832] dark:text-[#C49B6C]">
                 {num} · {project.roleType}
               </span>
               <span className="font-mono-meta text-[11px] text-[#5A574E] dark:text-[#ABA292]">
@@ -210,7 +204,7 @@ function IndexProjectCard({
                   href={project.liveLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Visit ${project.title} live website (opens in a new tab)`}
+                  aria-label={`Live Site — ${project.title} (opens in a new tab)`}
                   className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#25251F] dark:bg-[#EFEAE0] text-[#F4F0E6] dark:text-[#181714] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#555C43] dark:hover:bg-[#C49B6C] transition-colors"
                 >
                   <span>Live Site</span>
@@ -222,7 +216,7 @@ function IndexProjectCard({
                   href={project.githubLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`View ${project.title} source code on GitHub (opens in a new tab)`}
+                  aria-label={`Source Code — ${project.title} on GitHub (opens in a new tab)`}
                   className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#25251F]/30 dark:border-[#EFEAE0]/30 text-[#25251F] dark:text-[#EFEAE0] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#E8E0D0] dark:hover:bg-[#26231D] transition-colors"
                 >
                   <Github className="w-3.5 h-3.5" aria-hidden="true" />
@@ -245,9 +239,11 @@ function IndexProjectCard({
       >
         <img
           src={project.image}
+          srcSet={project.imageSrcSet}
+          sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 550px"
           alt={`${project.title} — ${project.category} web application screenshot`}
-          width={project.imageFit === "contain" ? 1600 : 1280}
-          height={project.imageFit === "contain" ? 740 : 800}
+          width={project.imageFit === "contain" ? 1280 : 1280}
+          height={project.imageFit === "contain" ? 592 : 800}
           loading="lazy"
           decoding="async"
           className={`w-full h-full ${
@@ -259,7 +255,7 @@ function IndexProjectCard({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#B8AD9B]/45 dark:border-[#36322A]">
-        <span className="font-mono-meta text-xs uppercase tracking-[0.18em] text-[#A17C52] dark:text-[#C49B6C]">
+        <span className="font-mono-meta text-xs uppercase tracking-[0.18em] text-[#7B5832] dark:text-[#C49B6C]">
           {num} · {project.roleType}
         </span>
         <span className="font-mono-meta text-[11px] text-[#5A574E] dark:text-[#ABA292]">
@@ -292,7 +288,7 @@ function IndexProjectCard({
             href={project.liveLink}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Visit ${project.title} live website (opens in a new tab)`}
+            aria-label={`Live Site — ${project.title} (opens in a new tab)`}
             className="inline-flex items-center gap-2 px-4 py-2 bg-[#25251F] dark:bg-[#EFEAE0] text-[#F4F0E6] dark:text-[#181714] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#555C43] dark:hover:bg-[#C49B6C] transition-colors"
           >
             <span>Live Site</span>
@@ -304,7 +300,7 @@ function IndexProjectCard({
             href={project.githubLink}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`View ${project.title} source code on GitHub (opens in a new tab)`}
+            aria-label={`Source Code — ${project.title} on GitHub (opens in a new tab)`}
             className="inline-flex items-center gap-2 px-4 py-2 border border-[#25251F]/30 dark:border-[#EFEAE0]/30 text-[#25251F] dark:text-[#EFEAE0] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#E8E0D0] dark:hover:bg-[#26231D] transition-colors"
           >
             <Github className="w-3.5 h-3.5" aria-hidden="true" />
@@ -317,10 +313,6 @@ function IndexProjectCard({
 }
 
 export function Projects() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
-  const prefersReducedMotion = useReducedMotion();
-
   const featuredProjects = portfolioData.projects.filter((p) => p.featured);
   const otherProjects = portfolioData.projects.filter((p) => !p.featured);
 
@@ -328,13 +320,12 @@ export function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      ref={ref}
       className="py-16 md:py-20 border-b border-[#B8AD9B]/55 dark:border-[#36322A]"
     >
       <div className="container-fluid">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-8 md:mb-10">
           <div className="lg:col-span-7">
-            <p className="font-mono-meta text-xs uppercase tracking-[0.22em] text-[#A17C52] dark:text-[#C49B6C] mb-3">
+            <p className="font-mono-meta text-xs uppercase tracking-[0.22em] text-[#7B5832] dark:text-[#C49B6C] mb-3">
               01 · Selected Work
             </p>
             <h2 id="projects-heading" className="font-serif font-semibold text-[#25251F] dark:text-[#EFEAE0]">
@@ -356,8 +347,6 @@ export function Projects() {
               key={project.id}
               project={project}
               index={index}
-              isInView={isInView}
-              prefersReducedMotion={prefersReducedMotion}
             />
           ))}
         </div>

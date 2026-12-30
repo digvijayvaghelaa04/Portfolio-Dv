@@ -1,6 +1,4 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/react";
 import { ThemeProvider } from "./context/ThemeContext";
 import { Navbar } from "./components/layout/Navbar";
 import { Footer } from "./components/layout/Footer";
@@ -11,10 +9,6 @@ import { EditorialCursor } from "./components/common/EditorialCursor";
 import { PortfolioAssistant } from "./components/modals/PortfolioAssistant";
 import { CommandPalette } from "./components/modals/CommandPalette";
 import { Hero } from "./sections/Hero";
-
-const ResumeModal = lazy(() =>
-  import("./components/modals/ResumeModal").then((m) => ({ default: m.ResumeModal }))
-);
 import { Projects } from "./sections/Projects";
 import { Skills } from "./sections/Skills";
 import { Experience } from "./sections/Experience";
@@ -22,14 +16,32 @@ import { About } from "./sections/About";
 import { Services } from "./sections/Services";
 import { Contact } from "./sections/Contact";
 
+const ResumeModal = lazy(() =>
+  import("./components/modals/ResumeModal").then((m) => ({ default: m.ResumeModal }))
+);
+
+const VercelTelemetry = lazy(() =>
+  import("./components/common/VercelTelemetry").then((m) => ({
+    default: m.VercelTelemetry,
+  }))
+);
+
 export default function App() {
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
+  const [enableTelemetry, setEnableTelemetry] = useState(false);
 
   useEffect(() => {
     document.documentElement.style.scrollBehavior = "smooth";
 
     const handleOpenResume = () => setIsResumeModalOpen(true);
     window.addEventListener("open-resume", handleOpenResume);
+
+    const host = window.location.hostname;
+    const isLocalHost = host === "localhost" || host === "127.0.0.1" || host === "";
+    if (!isLocalHost) {
+      setEnableTelemetry(true);
+    }
+
     return () => window.removeEventListener("open-resume", handleOpenResume);
   }, []);
 
@@ -63,8 +75,11 @@ export default function App() {
           </Suspense>
         )}
 
-        <Analytics />
-        <SpeedInsights />
+        {enableTelemetry && (
+          <Suspense fallback={null}>
+            <VercelTelemetry />
+          </Suspense>
+        )}
       </div>
     </ThemeProvider>
   );

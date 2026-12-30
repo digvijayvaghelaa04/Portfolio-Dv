@@ -1,11 +1,20 @@
 import profileImg from "../assets/images/avatar-3d.webp";
+import profileImgSm from "../assets/images/avatar-3d-440.webp";
+import profileImgMd from "../assets/images/avatar-3d-620.webp";
 import vatsumiImg from "../assets/images/vatsumi.webp";
+import vatsumiImgSm from "../assets/images/vatsumi-680.webp";
 import socialsImg from "../assets/images/socials.webp";
+import socialsImgSm from "../assets/images/socials-680.webp";
 import studio97Img from "../assets/images/studio97.webp";
+import studio97ImgSm from "../assets/images/studio97-680.webp";
 import bathouseImg from "../assets/images/bathouse.webp";
+import bathouseImgSm from "../assets/images/bathouse-680.webp";
 import floraImg from "../assets/images/flora.webp";
+import floraImgSm from "../assets/images/flora-680.webp";
 import turtlelimeImg from "../assets/images/turtlelime.webp";
+import turtlelimeImgSm from "../assets/images/turtlelime-680.webp";
 import portfolioImg from "../assets/images/portfolio.webp";
+import portfolioImgSm from "../assets/images/portfolio-680.webp";
 import cvPdf from "../assets/documents/Digvijay_Vaghela_CV.pdf";
 
 export interface ProjectItem {
@@ -17,6 +26,7 @@ export interface ProjectItem {
   problem: string;
   solution: string;
   image: string;
+  imageSrcSet?: string;
   imageFit?: "cover" | "contain";
   imageBg?: string;
   technologies: string[];
@@ -45,6 +55,7 @@ export const portfolioData = {
     location: "Anand, Gujarat, India",
     mapsUrl: "https://maps.app.goo.gl/UZaEWEJfKCtRnght6",
     avatar: profileImg,
+    avatarSrcSet: `${profileImgSm} 440w, ${profileImgMd} 620w, ${profileImg} 760w`,
     cvUrl: cvPdf,
   },
 
@@ -166,6 +177,7 @@ export const portfolioData = {
       solution:
         "Built the responsive React and Tailwind CSS frontend alongside a Python/FastAPI REST backend and Firebase push-notification integration—implementing separate NGO and volunteer registration with presigned document-verification uploads, admin approval workflows, and ₹5 spam-deterrent emergency requests that keep contact numbers masked until verified responders engage.",
       image: vatsumiImg,
+      imageSrcSet: `${vatsumiImgSm} 680w, ${vatsumiImg} 1280w`,
       technologies: [
         "React.js",
         "Tailwind CSS",
@@ -190,6 +202,7 @@ export const portfolioData = {
       solution:
         "Co-built the Next.js and React ordering platform featuring centralized multi-stall discovery, dish search, cart, and order-tracking flows for customers, paired with per-kitchen Shop Admin dashboards and a unified Super Admin dashboard.",
       image: socialsImg,
+      imageSrcSet: `${socialsImgSm} 680w, ${socialsImg} 1280w`,
       technologies: [
         "Next.js",
         "React.js",
@@ -210,6 +223,7 @@ export const portfolioData = {
       problem: "",
       solution: "",
       image: studio97Img,
+      imageSrcSet: `${studio97ImgSm} 680w, ${studio97Img} 1280w`,
       imageFit: "contain",
       imageBg: "#11120E",
       technologies: ["React.js", "Tailwind CSS", "Vite", "Responsive Design"],
@@ -227,6 +241,7 @@ export const portfolioData = {
       problem: "",
       solution: "",
       image: bathouseImg,
+      imageSrcSet: `${bathouseImgSm} 680w, ${bathouseImg} 1280w`,
       imageFit: "contain",
       imageBg: "#0B0C09",
       technologies: ["React.js", "Tailwind CSS", "Vite", "Razorpay"],
@@ -244,6 +259,7 @@ export const portfolioData = {
       problem: "",
       solution: "",
       image: floraImg,
+      imageSrcSet: `${floraImgSm} 680w, ${floraImg} 1280w`,
       technologies: ["Next.js", "React.js", "Tailwind CSS", "E-Commerce"],
       liveLink: "https://www.floracleancare.in/",
       githubLink: "",
@@ -259,6 +275,7 @@ export const portfolioData = {
       problem: "",
       solution: "",
       image: turtlelimeImg,
+      imageSrcSet: `${turtlelimeImgSm} 680w, ${turtlelimeImg} 1280w`,
       imageFit: "contain",
       imageBg: "#0A1E1A",
       technologies: ["HTML", "CSS", "JavaScript", "Responsive UI"],
@@ -276,6 +293,7 @@ export const portfolioData = {
       problem: "",
       solution: "",
       image: portfolioImg,
+      imageSrcSet: `${portfolioImgSm} 680w, ${portfolioImg} 1280w`,
       technologies: [
         "React.js",
         "TypeScript",

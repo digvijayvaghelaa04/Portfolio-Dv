@@ -11,7 +11,7 @@ export function Services() {
       <div className="container-fluid">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-9">
           <div className="lg:col-span-7">
-            <p className="font-mono-meta text-xs uppercase tracking-[0.22em] text-[#A17C52] dark:text-[#C49B6C] mb-3">
+            <p className="font-mono-meta text-xs uppercase tracking-[0.22em] text-[#7B5832] dark:text-[#C49B6C] mb-3">
               05 · Secondary Freelance Availability
             </p>
             <h2 id="services-heading" className="font-serif font-semibold text-[#25251F] dark:text-[#EFEAE0]">
@@ -35,7 +35,7 @@ export function Services() {
                   : ""
               }`}
             >
-              <span className="font-mono-meta text-xs text-[#A17C52] dark:text-[#C49B6C] block mb-2.5">
+              <span className="font-mono-meta text-xs text-[#7B5832] dark:text-[#C49B6C] block mb-2.5">
                 0{index + 1}
               </span>
               <h3 className="font-serif font-semibold text-2xl sm:text-3xl text-[#25251F] dark:text-[#EFEAE0] mb-3">

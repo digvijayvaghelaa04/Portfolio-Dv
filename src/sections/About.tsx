@@ -10,7 +10,7 @@ export function About() {
     >
       <div className="container-fluid">
         <div className="mb-10">
-          <p className="font-mono-meta text-xs uppercase tracking-[0.22em] text-[#A17C52] dark:text-[#C49B6C] mb-3">
+          <p className="font-mono-meta text-xs uppercase tracking-[0.22em] text-[#7B5832] dark:text-[#C49B6C] mb-3">
             04 · Profile
           </p>
           <h2 id="about-heading" className="font-serif font-semibold text-[#25251F] dark:text-[#EFEAE0]">
@@ -25,6 +25,8 @@ export function About() {
               <div className="aspect-[4/5] overflow-hidden bg-[#E8E0D0] dark:bg-[#26231D] border border-[#B8AD9B]/55 dark:border-[#36322A]">
                 <img
                   src={portfolioData.personal.avatar}
+                  srcSet={portfolioData.personal.avatarSrcSet}
+                  sizes="(max-width: 640px) 294px, 358px"
                   alt={`${portfolioData.personal.name} — MCA 2026 graduate and React.js developer`}
                   width={760}
                   height={1013}
@@ -75,7 +77,7 @@ export function About() {
                   : ""
               }`}
             >
-              <span className="font-mono-meta text-[11px] uppercase tracking-[0.18em] text-[#A17C52] dark:text-[#C49B6C] block mb-2">
+              <span className="font-mono-meta text-[11px] uppercase tracking-[0.18em] text-[#7B5832] dark:text-[#C49B6C] block mb-2">
                 0{idx + 1} · Focus
               </span>
               <h3 className="font-serif font-semibold text-2xl text-[#25251F] dark:text-[#EFEAE0] mb-2">

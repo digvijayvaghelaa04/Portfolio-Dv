@@ -16,14 +16,16 @@ export function ScrollProgress() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsVisible(window.scrollY > 280);
+      const y = window.scrollY;
+      const visible = y > 280;
+      setIsVisible(visible);
+      if (!visible) return;
 
-      const pageYOffset = window.scrollY;
       let current = sections[0].id;
-
+      const midpoint = window.innerHeight / 2;
       for (const section of sections) {
         const element = document.getElementById(section.id);
-        if (element && pageYOffset >= element.offsetTop - window.innerHeight / 2) {
+        if (element && y >= element.offsetTop - midpoint) {
           current = section.id;
         }
       }
@@ -31,8 +33,11 @@ export function ScrollProgress() {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    const raf = window.requestAnimationFrame(handleScroll);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   const scrollTo = (id: string) => {

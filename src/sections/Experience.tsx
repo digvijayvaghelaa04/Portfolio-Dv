@@ -10,7 +10,7 @@ export function Experience() {
       <div className="container-fluid">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10">
           <div className="lg:col-span-6">
-            <p className="font-mono-meta text-xs uppercase tracking-[0.22em] text-[#A17C52] dark:text-[#C49B6C] mb-3">
+            <p className="font-mono-meta text-xs uppercase tracking-[0.22em] text-[#7B5832] dark:text-[#C49B6C] mb-3">
               03 · Background
             </p>
             <h2 id="experience-heading" className="font-serif font-semibold text-[#25251F] dark:text-[#EFEAE0]">
@@ -65,7 +65,7 @@ export function Experience() {
                         key={achievement}
                         className="flex items-start gap-3 text-sm text-[#25251F] dark:text-[#EFEAE0]"
                       >
-                        <span className="font-mono-meta text-xs text-[#A17C52] dark:text-[#C49B6C] mt-0.5">
+                        <span className="font-mono-meta text-xs text-[#7B5832] dark:text-[#C49B6C] mt-0.5">
                           —
                         </span>
                         <span className="leading-relaxed">{achievement}</span>

@@ -125,7 +125,7 @@ export function Contact() {
     >
       <div className="container-fluid">
         <div className="mb-10">
-          <p className="font-mono-meta text-xs uppercase tracking-[0.22em] text-[#A17C52] dark:text-[#C49B6C] mb-3">
+          <p className="font-mono-meta text-xs uppercase tracking-[0.22em] text-[#7B5832] dark:text-[#C49B6C] mb-3">
             06 · Correspondence
           </p>
           <h2 id="contact-heading" className="font-serif font-semibold text-[#25251F] dark:text-[#EFEAE0]">

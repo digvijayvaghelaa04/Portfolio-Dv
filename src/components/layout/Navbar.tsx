@@ -100,11 +100,12 @@ export function Navbar() {
                   window.dispatchEvent(new CustomEvent("open-command-palette"))
                 }
                 className="flex items-center gap-2 px-3 py-1.5 border border-[#B8AD9B]/70 dark:border-[#36322A] text-[#5A574E] dark:text-[#ABA292] hover:text-[#25251F] dark:hover:text-[#EFEAE0] hover:border-[#25251F] dark:hover:border-[#EFEAE0] transition-colors font-mono-meta text-xs"
-                aria-label="Open command palette"
+                title="Open command palette (Ctrl+K or /)"
               >
-                <Search className="w-3.5 h-3.5" />
+                <Search className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Index</span>
-                <kbd className="opacity-70 text-[10px]">⌘K</kbd>
+                <span className="sr-only"> — Open command palette</span>
+                <kbd aria-hidden="true" className="opacity-70 text-[10px]">⌘K</kbd>
               </button>
 
               <button
@@ -124,7 +125,7 @@ export function Navbar() {
               <button
                 type="button"
                 data-magnetic
-                aria-label="Contact Digvijay for hiring or projects"
+                aria-label="Hire Me — Contact Digvijay for hiring or projects"
                 onClick={() => scrollToSection("#contact")}
                 className="px-4 py-2 bg-[#25251F] dark:bg-[#EFEAE0] text-[#F4F0E6] dark:text-[#181714] text-xs uppercase tracking-[0.14em] font-semibold hover:bg-[#555C43] dark:hover:bg-[#C49B6C] transition-colors"
               >
@@ -178,7 +179,7 @@ export function Navbar() {
                   }`}
                 >
                   <span>{item.name}</span>
-                  <span className="font-mono-meta text-xs text-[#A17C52]">
+                  <span className="font-mono-meta text-xs text-[#7B5832] dark:text-[#C49B6C]">
                     0{idx + 1}
                   </span>
                 </a>

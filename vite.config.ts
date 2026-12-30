@@ -179,6 +179,53 @@ function localContactApiPlugin(): Plugin {
   };
 }
 
+function preloadLcpAvatarPlugin(): Plugin {
+  return {
+    name: "preload-lcp-avatar",
+    enforce: "post",
+    transformIndexHtml: {
+      order: "post",
+      handler(html, ctx) {
+        if (!ctx.bundle) return html;
+        let outHtml = html;
+        let avatarSm = "";
+        let avatarMd = "";
+        let avatarLg = "";
+        for (const [fileName, chunk] of Object.entries(ctx.bundle)) {
+          if (/^assets\/avatar-3d-440-.*\.webp$/.test(fileName)) {
+            avatarSm = "/" + fileName;
+          } else if (/^assets\/avatar-3d-620-.*\.webp$/.test(fileName)) {
+            avatarMd = "/" + fileName;
+          } else if (/^assets\/avatar-3d-(?!440|620).*\.webp$/.test(fileName)) {
+            avatarLg = "/" + fileName;
+          } else if (/^assets\/index-.*\.css$/.test(fileName) && chunk.type === "asset") {
+            const cssText = typeof chunk.source === "string" ? chunk.source : chunk.source.toString();
+            const linkRe = new RegExp(`<link[^>]+href=["']/${fileName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}["'][^>]*>`);
+            if (linkRe.test(outHtml)) {
+              outHtml = outHtml.replace(linkRe, `<style>${cssText}</style>`);
+            }
+          }
+        }
+        const candidates = [
+          avatarSm && `${avatarSm} 440w`,
+          avatarMd && `${avatarMd} 620w`,
+          avatarLg && `${avatarLg} 760w`,
+        ].filter(Boolean);
+        if (candidates.length > 0) {
+          const href = avatarMd || avatarSm || avatarLg;
+          const srcSetAttr =
+            candidates.length > 1
+              ? `imagesrcset="${candidates.join(", ")}" imagesizes="(max-width: 640px) 352px, 416px"`
+              : "";
+          const tag = `<link rel="preload" as="image" type="image/webp" href="${href}" ${srcSetAttr} fetchpriority="high" />`;
+          outHtml = outHtml.replace("</head>", `    ${tag}\n  </head>`);
+        }
+        return outHtml;
+      },
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
     // The React and Tailwind plugins are both required for Make, even if
@@ -186,6 +233,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     localContactApiPlugin(),
+    preloadLcpAvatarPlugin(),
   ],
   resolve: {
     alias: {

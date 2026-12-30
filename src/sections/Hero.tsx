@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
   Github,
@@ -13,16 +12,16 @@ import { portfolioData } from "../data/portfolioData";
 
 export function Hero() {
   const [currentRole, setCurrentRole] = useState(0);
-  const prefersReducedMotion = useReducedMotion();
   const roles = portfolioData.personal.roles;
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) return;
     const interval = window.setInterval(() => {
       setCurrentRole((prev) => (prev + 1) % roles.length);
     }, 3200);
     return () => window.clearInterval(interval);
-  }, [prefersReducedMotion, roles.length]);
+  }, [roles.length]);
 
   const scrollToSection = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
@@ -69,13 +68,8 @@ export function Hero() {
         {/* Asymmetric 12-Column Cover Spread */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Editorial Column */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="lg:col-span-7"
-          >
-            <p className="font-mono-meta text-xs uppercase tracking-[0.22em] text-[#A17C52] dark:text-[#C49B6C] mb-4">
+          <div className="lg:col-span-7">
+            <p className="font-mono-meta text-xs uppercase tracking-[0.22em] text-[#7B5832] dark:text-[#C49B6C] mb-4">
               React.js &amp; Frontend Developer
             </p>
 
@@ -86,18 +80,12 @@ export function Hero() {
             </h1>
 
             <div className="h-[28px] overflow-hidden mb-6 border-l-2 border-[#A17C52] dark:border-[#C49B6C] pl-4 flex items-center">
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={currentRole}
-                  initial={prefersReducedMotion ? false : { y: 10, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={prefersReducedMotion ? undefined : { y: -10, opacity: 0 }}
-                  transition={{ duration: 0.28 }}
-                  className="font-medium text-base md:text-lg text-[#25251F] dark:text-[#EFEAE0]"
-                >
-                  {roles[currentRole]}
-                </motion.p>
-              </AnimatePresence>
+              <p
+                key={currentRole}
+                className="font-medium text-base md:text-lg text-[#25251F] dark:text-[#EFEAE0] animate-role-tick"
+              >
+                {roles[currentRole]}
+              </p>
             </div>
 
             <p className="text-[#5A574E] dark:text-[#ABA292] max-w-xl text-base md:text-[17px] leading-relaxed mb-7">
@@ -155,19 +143,16 @@ export function Hero() {
                 </a>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Editorial Portrait Plate */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.12, ease: "easeOut" }}
-            className="lg:col-span-5"
-          >
+          <div className="lg:col-span-5">
             <div className="editorial-sheet p-3 sm:p-4 max-w-sm sm:max-w-md w-full mx-auto lg:ml-auto">
               <div className="aspect-[4/5] w-full overflow-hidden bg-[#E8E0D0] dark:bg-[#26231D] border border-[#B8AD9B]/60 dark:border-[#36322A]">
                 <img
                   src={portfolioData.personal.avatar}
+                  srcSet={portfolioData.personal.avatarSrcSet}
+                  sizes="(max-width: 640px) 352px, 416px"
                   alt={`${portfolioData.personal.name} — React.js and Frontend Developer portrait`}
                   width={760}
                   height={1013}
@@ -182,7 +167,7 @@ export function Hero() {
                 <span className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-[#5A574E] dark:text-[#ABA292]">
                   Plate 01 · Digvijay Vaghela
                 </span>
-                <span className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-[#A17C52] dark:text-[#C49B6C]">
+                <span className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-[#7B5832] dark:text-[#C49B6C]">
                   MCA &rsquo;26
                 </span>
               </div>
@@ -211,7 +196,7 @@ export function Hero() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
