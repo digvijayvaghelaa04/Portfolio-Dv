@@ -6,10 +6,15 @@ export interface ContactFormPayload {
   honeypot: string;
 }
 
+function getContactEndpoint(): string {
+  const configured = import.meta.env.VITE_CONTACT_API_URL?.trim();
+  return configured || "/api/contact";
+}
+
 export async function submitContactForm(
   formData: ContactFormPayload
 ): Promise<{ message: string }> {
-  const response = await fetch("/api/contact", {
+  const response = await fetch(getContactEndpoint(), {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -18,7 +23,7 @@ export async function submitContactForm(
     body: JSON.stringify(formData),
   });
 
-  // If run locally via Vite (npm run dev) without Vercel CLI, /api/contact does not exist and may return index.html.
+  // Static hosting without an attached serverless route returns HTML (index.html rewrite).
   const contentType = response.headers.get("content-type");
   let data: { message?: string };
 
@@ -26,7 +31,7 @@ export async function submitContactForm(
     data = await response.json();
   } else {
     throw new Error(
-      "API Route Not Found. If testing locally, run using 'vercel dev' instead of 'npm run dev' to test serverless functions."
+      "Contact API endpoint is not configured for this host yet. Please use direct email or social channels above."
     );
   }
 

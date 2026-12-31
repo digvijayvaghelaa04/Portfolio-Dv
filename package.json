@@ -5,21 +5,24 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "dev": "vite"
+    "build:lambda": "node scripts/build-lambda.mjs",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@vercel/analytics": "^2.0.1",
-    "@vercel/speed-insights": "^2.0.0",
-    "lucide-react": "0.487.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
+    "react-router-dom": "^6.30.6",
     "resend": "^6.10.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.1.12",
     "@types/node": "^25.5.2",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "4.7.0",
     "tailwindcss": "4.1.12",
+    "typescript": "^7.1.2",
     "vite": "6.4.6"
   },
   "pnpm": {

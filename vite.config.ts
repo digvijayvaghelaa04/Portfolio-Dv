@@ -64,10 +64,21 @@ function readJsonBody(req: IncomingMessage): Promise<unknown> {
   });
 }
 
+interface ContactRequest extends IncomingMessage {
+  body?: unknown;
+}
+
+interface ContactResponse {
+  status(code: number): ContactResponse;
+  json(payload: unknown): ContactResponse;
+  setHeader(name: string, value: string | string[]): ContactResponse;
+  end(chunk?: string | Buffer): ContactResponse;
+}
+
 function createVercelAdapter(req: IncomingMessage, res: ServerResponse, body: unknown) {
   let statusCode = 200;
-  const adaptedReq = Object.assign(req, { body });
-  const adaptedRes = {
+  const adaptedReq: ContactRequest = Object.assign(req, { body });
+  const adaptedRes: ContactResponse = {
     status(code: number) {
       statusCode = code;
       res.statusCode = code;
@@ -96,7 +107,7 @@ function createVercelAdapter(req: IncomingMessage, res: ServerResponse, body: un
 function attachContactMiddleware(
   middlewares: Connect.Server,
   mode: string,
-  loadHandler: () => Promise<(req: any, res: any) => Promise<unknown>>
+  loadHandler: () => Promise<(req: ContactRequest, res: ContactResponse) => Promise<unknown>>
 ) {
   middlewares.use(async (req, res, next) => {
     const pathname = (req.url || "").split("?")[0];
@@ -110,11 +121,12 @@ function attachContactMiddleware(
     if (req.method === "POST") {
       try {
         body = await readJsonBody(req);
-      } catch (err: any) {
-        const status = err?.statusCode === 413 ? 413 : 400;
+      } catch (err: unknown) {
+        const maybeStatus = (err as { statusCode?: number; message?: string } | null);
+        const status = maybeStatus?.statusCode === 413 ? 413 : 400;
         res.statusCode = status;
         res.setHeader("Content-Type", "application/json; charset=utf-8");
-        res.end(JSON.stringify({ message: err?.message || "Invalid request body" }));
+        res.end(JSON.stringify({ message: maybeStatus?.message || "Invalid request body" }));
         return;
       }
     }
@@ -149,7 +161,7 @@ function localContactApiPlugin(): Plugin {
     configureServer(server) {
       attachContactMiddleware(server.middlewares, resolvedMode, async () => {
         const mod = await server.ssrLoadModule("/api/contact.ts");
-        return mod.default;
+        return mod.default as (req: ContactRequest, res: ContactResponse) => Promise<unknown>;
       });
     },
     configurePreviewServer(server) {
@@ -173,55 +185,8 @@ function localContactApiPlugin(): Plugin {
       attachContactMiddleware(server.middlewares, resolvedMode, async () => {
         const ssr = await getSsr();
         const mod = await ssr.ssrLoadModule("/api/contact.ts");
-        return mod.default;
+        return mod.default as (req: ContactRequest, res: ContactResponse) => Promise<unknown>;
       });
-    },
-  };
-}
-
-function preloadLcpAvatarPlugin(): Plugin {
-  return {
-    name: "preload-lcp-avatar",
-    enforce: "post",
-    transformIndexHtml: {
-      order: "post",
-      handler(html, ctx) {
-        if (!ctx.bundle) return html;
-        let outHtml = html;
-        let avatarSm = "";
-        let avatarMd = "";
-        let avatarLg = "";
-        for (const [fileName, chunk] of Object.entries(ctx.bundle)) {
-          if (/^assets\/avatar-3d-440-.*\.webp$/.test(fileName)) {
-            avatarSm = "/" + fileName;
-          } else if (/^assets\/avatar-3d-620-.*\.webp$/.test(fileName)) {
-            avatarMd = "/" + fileName;
-          } else if (/^assets\/avatar-3d-(?!440|620).*\.webp$/.test(fileName)) {
-            avatarLg = "/" + fileName;
-          } else if (/^assets\/index-.*\.css$/.test(fileName) && chunk.type === "asset") {
-            const cssText = typeof chunk.source === "string" ? chunk.source : chunk.source.toString();
-            const linkRe = new RegExp(`<link[^>]+href=["']/${fileName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}["'][^>]*>`);
-            if (linkRe.test(outHtml)) {
-              outHtml = outHtml.replace(linkRe, `<style>${cssText}</style>`);
-            }
-          }
-        }
-        const candidates = [
-          avatarSm && `${avatarSm} 440w`,
-          avatarMd && `${avatarMd} 620w`,
-          avatarLg && `${avatarLg} 760w`,
-        ].filter(Boolean);
-        if (candidates.length > 0) {
-          const href = avatarMd || avatarSm || avatarLg;
-          const srcSetAttr =
-            candidates.length > 1
-              ? `imagesrcset="${candidates.join(", ")}" imagesizes="(max-width: 640px) 352px, 416px"`
-              : "";
-          const tag = `<link rel="preload" as="image" type="image/webp" href="${href}" ${srcSetAttr} fetchpriority="high" />`;
-          outHtml = outHtml.replace("</head>", `    ${tag}\n  </head>`);
-        }
-        return outHtml;
-      },
     },
   };
 }
@@ -233,7 +198,6 @@ export default defineConfig({
     react(),
     tailwindcss(),
     localContactApiPlugin(),
-    preloadLcpAvatarPlugin(),
   ],
   resolve: {
     alias: {

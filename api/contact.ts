@@ -1,5 +1,9 @@
-import { handleContactRequest } from "./_lib/controllers/contactController.js";
+import {
+  handleContactRequest,
+  type ApiRequest,
+  type ApiResponse,
+} from "./_lib/controllers/contactController.js";
 
-export default async function handler(req: any, res: any) {
+export default async function handler(req: ApiRequest, res: ApiResponse) {
   return handleContactRequest(req, res);
 }

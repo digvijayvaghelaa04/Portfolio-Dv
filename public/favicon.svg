@@ -1,17 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
-  <!-- Flat modern-vintage solid surface matching Ink Black (#25251F) & Warm Ivory (#F4F0E6) -->
-  <rect width="512" height="512" rx="88" fill="#25251F" />
-  <rect x="20" y="20" width="472" height="472" rx="70" stroke="#A17C52" stroke-width="14" />
-
-  <!-- Bold solid geometric "D" in Warm Ivory -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .fg { fill: #111111; }
+    .ring { stroke: #111111; }
+    @media (prefers-color-scheme: dark) {
+      .fg { fill: #FFFFFF; }
+      .ring { stroke: #FFFFFF; }
+    }
+  </style>
+  <circle class="ring" cx="32" cy="32" r="28.5" stroke-width="3.5" />
   <path
-    d="M96 144H188C258 144 302 188 302 256C302 324 258 368 188 368H96V144ZM152 196V316H186C226 316 246 292 246 256C246 220 226 196 186 196H152Z"
-    fill="#F4F0E6"
+    class="fg"
+    d="M16 44V20H24.2C31.5 20 35.8 24.4 35.8 32C35.8 39.6 31.5 44 24.2 44H16ZM20.8 39.6H24.1C28.4 39.6 30.8 36.7 30.8 32C30.8 27.3 28.4 24.4 24.1 24.4H20.8V39.6Z"
   />
-
-  <!-- Bold solid interlocking "V" in Muted Bronze (#A17C52) for crisp 16x16 contrast -->
   <path
-    d="M254 144H314L352 292L390 144H446L378 368H320L254 144Z"
-    fill="#A17C52"
+    class="fg"
+    d="M33.2 20H38.5L43.2 35.8L47.9 20H53L45.7 44H40.7L33.2 20Z"
   />
 </svg>

@@ -1,98 +1,59 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Digvijay Vaghela | React.js &amp; Frontend Developer</title>
+    <title>Digvijay Vaghela | Visual Designer &amp; Full-Stack Developer</title>
     <meta
       name="description"
-      content="Portfolio of Digvijay Vaghela, a React.js and Frontend Developer (MCA 2026) skilled in TypeScript, Python, and FastAPI, showcasing 7 live production web applications."
+      content="Portfolio of Digvijay Vaghela — Visual Designer (/designer) and Full-Stack Developer (/developer) building React.js, TypeScript, Next.js, and Python/FastAPI web applications."
     />
     <meta name="author" content="Digvijay Vaghela" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="google-site-verification" content="oyN_E3hNdCwHxRBHiS2gHfhX5kX0e8d3hhzlHksuwiE" />
-    <meta
-      name="keywords"
-      content="Digvijay Vaghela, React.js Developer, Frontend Developer, TypeScript, Python, FastAPI, Web Developer Portfolio"
-    />
-
     <link rel="canonical" href="https://digvijayvaghela.vercel.app/" />
 
-    <!-- Open Graph -->
-    <meta property="og:site_name" content="Digvijay Vaghela — Portfolio" />
-    <meta property="og:locale" content="en_IN" />
+    <!-- Open Graph / Social -->
+    <meta property="og:site_name" content="Digvijay Vaghela" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://digvijayvaghela.vercel.app/" />
-    <meta property="og:title" content="Digvijay Vaghela | React.js &amp; Frontend Developer" />
+    <meta property="og:title" content="Digvijay Vaghela | Visual Designer &amp; Full-Stack Developer" />
     <meta
       property="og:description"
-      content="React.js and Frontend Developer (MCA 2026) building responsive web interfaces, TypeScript applications, and Python/FastAPI-backed platforms."
+      content="Visual Designer &amp; Full-Stack Developer portfolio showcasing brand identity, UI/UX concepts, and production React, TypeScript, Next.js &amp; Python/FastAPI builds."
     />
     <meta property="og:image" content="https://digvijayvaghela.vercel.app/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Digvijay Vaghela — React.js &amp; Frontend Developer Portfolio" />
-
-    <!-- Twitter / X -->
+    <meta property="og:image:alt" content="Digvijay Vaghela — Visual Designer &amp; Full-Stack Developer" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://digvijayvaghela.vercel.app/" />
-    <meta name="twitter:title" content="Digvijay Vaghela | React.js &amp; Frontend Developer" />
+    <meta name="twitter:title" content="Digvijay Vaghela | Visual Designer &amp; Full-Stack Developer" />
     <meta
       name="twitter:description"
-      content="React.js and Frontend Developer (MCA 2026) seeking full-time frontend and software engineering roles."
+      content="Visual Designer &amp; Full-Stack Developer portfolio showcasing brand identity, UI/UX concepts, and production React, TypeScript &amp; Python/FastAPI builds."
     />
     <meta name="twitter:image" content="https://digvijayvaghela.vercel.app/og-image.png" />
-    <meta name="twitter:image:alt" content="Digvijay Vaghela — React.js &amp; Frontend Developer Portfolio" />
+    <meta name="twitter:image:alt" content="Digvijay Vaghela — Visual Designer &amp; Full-Stack Developer" />
 
-    <!-- Self-Hosted Fonts Preload (non-blocking) -->
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href="/fonts/dm-sans-latin.woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href="/fonts/cormorant-garamond-latin.woff2"
-      crossorigin
-    />
-
-    <!-- Favicons & Theme -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#F4F0E6" />
-    <script>
-      (function () {
-        try {
-          if (localStorage.getItem("portfolio-theme-v2") === "dark") {
-            document.documentElement.classList.add("dark");
-            var m = document.querySelector('meta[name="theme-color"]');
-            if (m) m.setAttribute("content", "#181714");
-          } else {
-            document.documentElement.classList.remove("dark");
-          }
-        } catch (e) {}
-      })();
-    </script>
-
-    <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json">
+    <!-- Structured Data Baseline -->
+    <script id="page-structured-data" type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "WebSite",
+            "@id": "https://digvijayvaghela.vercel.app/#website",
+            "url": "https://digvijayvaghela.vercel.app/",
+            "name": "Digvijay Vaghela Portfolio",
+            "inLanguage": "en"
+          },
+          {
             "@type": "Person",
             "@id": "https://digvijayvaghela.vercel.app/#person",
             "name": "Digvijay Vaghela",
+            "jobTitle": "Full-Stack Developer & Visual Designer",
             "url": "https://digvijayvaghela.vercel.app/",
             "image": "https://digvijayvaghela.vercel.app/og-image.png",
-            "jobTitle": "React.js & Frontend Developer",
-            "description": "React.js and Frontend Developer (MCA 2026) skilled in TypeScript, Tailwind CSS, Python, and FastAPI, building maintainable web interfaces and full-stack applications.",
             "email": "mailto:digvijayvaghelaa04@gmail.com",
             "address": {
               "@type": "PostalAddress",
@@ -101,62 +62,55 @@
               "addressCountry": "IN"
             },
             "alumniOf": [
-              {
-                "@type": "CollegeOrUniversity",
-                "name": "CVM University"
-              },
-              {
-                "@type": "CollegeOrUniversity",
-                "name": "Sardar Patel University"
-              }
-            ],
-            "knowsAbout": [
-              "React.js",
-              "TypeScript",
-              "JavaScript",
-              "HTML5",
-              "CSS3",
-              "Tailwind CSS",
-              "Python",
-              "FastAPI",
-              "MongoDB",
-              "Firebase",
-              "Supabase"
+              { "@type": "CollegeOrUniversity", "name": "ISTAR, CVM University" },
+              { "@type": "CollegeOrUniversity", "name": "Sardar Patel University" }
             ],
             "sameAs": [
               "https://github.com/digvijayvaghelaa04",
               "https://www.linkedin.com/in/digvijay-vaghelaa/",
               "https://www.instagram.com/digvijaysinh.io/"
             ]
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://digvijayvaghela.vercel.app/#website",
-            "url": "https://digvijayvaghela.vercel.app/",
-            "name": "Digvijay Vaghela — React.js & Frontend Developer",
-            "description": "Personal developer portfolio of Digvijay Vaghela.",
-            "author": {
-              "@id": "https://digvijayvaghela.vercel.app/#person"
-            }
-          },
-          {
-            "@type": "ProfilePage",
-            "@id": "https://digvijayvaghela.vercel.app/#profilepage",
-            "url": "https://digvijayvaghela.vercel.app/",
-            "name": "Digvijay Vaghela Portfolio",
-            "isPartOf": {
-              "@id": "https://digvijayvaghela.vercel.app/#website"
-            },
-            "mainEntity": {
-              "@id": "https://digvijayvaghela.vercel.app/#person"
-            }
           }
         ]
       }
     </script>
+
+    <!-- Self-Hosted Editorial Fonts Preload (Zero Layout Shift) -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/plus-jakarta-sans-latin.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/dm-sans-latin.woff2"
+      crossorigin
+    />
+
+    <!-- Brand Favicons & PWA Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#111111" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("dv-portfolio-theme") === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
 
-  <body class="antialiased text-[#25251F] bg-[#F4F0E6] dark:bg-[#181714] dark:text-[#EFEAE0]">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

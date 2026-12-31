@@ -1,86 +1,81 @@
-import { lazy, Suspense, useEffect, useState } from "react";
-import { ThemeProvider } from "./context/ThemeContext";
-import { Navbar } from "./components/layout/Navbar";
+import { Suspense, lazy } from "react";
+import { BrowserRouter, Navigate, Route, Routes, useParams } from "react-router-dom";
+import { Header } from "./components/layout/Header";
 import { Footer } from "./components/layout/Footer";
-import { MobileDock } from "./components/layout/MobileDock";
-import { ScrollProgress } from "./components/common/ScrollProgress";
-import { PremiumBackground } from "./components/common/PremiumBackground";
-import { EditorialCursor } from "./components/common/EditorialCursor";
-import { PortfolioAssistant } from "./components/modals/PortfolioAssistant";
-import { CommandPalette } from "./components/modals/CommandPalette";
-import { Hero } from "./sections/Hero";
-import { Projects } from "./sections/Projects";
-import { Skills } from "./sections/Skills";
-import { Experience } from "./sections/Experience";
-import { About } from "./sections/About";
-import { Services } from "./sections/Services";
-import { Contact } from "./sections/Contact";
+import { ScrollToTop } from "./components/common/ScrollToTop";
+import { HomePage } from "./pages/HomePage";
 
-const ResumeModal = lazy(() =>
-  import("./components/modals/ResumeModal").then((m) => ({ default: m.ResumeModal }))
+const DesignerPage = lazy(() =>
+  import("./pages/DesignerPage").then((m) => ({ default: m.DesignerPage }))
+);
+const DeveloperPage = lazy(() =>
+  import("./pages/DeveloperPage").then((m) => ({ default: m.DeveloperPage }))
+);
+const DeveloperDetailPage = lazy(() =>
+  import("./pages/DeveloperDetailPage").then((m) => ({ default: m.DeveloperDetailPage }))
+);
+const PortfolioPage = lazy(() =>
+  import("./pages/PortfolioPage").then((m) => ({ default: m.PortfolioPage }))
+);
+const ContactPage = lazy(() =>
+  import("./pages/ContactPage").then((m) => ({ default: m.ContactPage }))
+);
+const BlogPage = lazy(() =>
+  import("./pages/BlogPage").then((m) => ({ default: m.BlogPage }))
+);
+const BlogPostPage = lazy(() =>
+  import("./pages/BlogPostPage").then((m) => ({ default: m.BlogPostPage }))
+);
+const NotFoundPage = lazy(() =>
+  import("./pages/NotFoundPage").then((m) => ({ default: m.NotFoundPage }))
 );
 
-const VercelTelemetry = lazy(() =>
-  import("./components/common/VercelTelemetry").then((m) => ({
-    default: m.VercelTelemetry,
-  }))
-);
+function LegacyProjectRedirect() {
+  const { slug } = useParams<{ slug: string }>();
+  return <Navigate to={slug ? `/developer/${slug}` : "/developer"} replace />;
+}
 
-export default function App() {
-  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
-  const [enableTelemetry, setEnableTelemetry] = useState(false);
-
-  useEffect(() => {
-    document.documentElement.style.scrollBehavior = "smooth";
-
-    const handleOpenResume = () => setIsResumeModalOpen(true);
-    window.addEventListener("open-resume", handleOpenResume);
-
-    const host = window.location.hostname;
-    const isLocalHost = host === "localhost" || host === "127.0.0.1" || host === "";
-    if (!isLocalHost) {
-      setEnableTelemetry(true);
-    }
-
-    return () => window.removeEventListener("open-resume", handleOpenResume);
-  }, []);
-
+export function App() {
   return (
-    <ThemeProvider>
-      <div className="min-h-screen text-[#25251F] dark:text-[#EFEAE0] overflow-x-hidden transition-colors duration-300 relative">
-        <PremiumBackground />
-        <EditorialCursor />
-        <Navbar />
-        <main>
-          <Hero />
-          <Projects />
-          <Skills />
-          <Experience />
-          <About />
-          <Services />
-          <Contact />
+    <BrowserRouter>
+      <ScrollToTop />
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+      <div className="site-wrapper">
+        <Header />
+        <main id="main-content" className="site-main" tabIndex={-1}>
+          <Suspense fallback={<div className="route-loading" aria-hidden="true" />}>
+            <Routes>
+              {/* Primary Dual-Identity Routes */}
+              <Route path="/" element={<HomePage />} />
+              <Route path="/designer" element={<DesignerPage />} />
+              <Route path="/developer" element={<DeveloperPage />} />
+              <Route path="/developer/:slug" element={<DeveloperDetailPage />} />
+              <Route path="/portfolio" element={<PortfolioPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+
+              {/* Blog Kept Untouched / On Hold */}
+              <Route path="/blog" element={<BlogPage />} />
+              <Route path="/blog/page/:page" element={<BlogPage />} />
+              <Route path="/blog/:category" element={<BlogPage />} />
+              <Route path="/blog/:category/:slug" element={<BlogPostPage />} />
+
+              {/* Compatibility Redirects for Legacy URLs */}
+              <Route path="/about" element={<Navigate to="/portfolio" replace />} />
+              <Route path="/design" element={<Navigate to="/designer" replace />} />
+              <Route path="/development" element={<Navigate to="/developer" replace />} />
+              <Route path="/portfolio/:slug" element={<LegacyProjectRedirect />} />
+              <Route path="/learn-ui-design" element={<Navigate to="/designer" replace />} />
+
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
         </main>
         <Footer />
-
-        <PortfolioAssistant />
-        <CommandPalette />
-        <MobileDock />
-        <ScrollProgress />
-        {isResumeModalOpen && (
-          <Suspense fallback={null}>
-            <ResumeModal
-              isOpen={isResumeModalOpen}
-              onClose={() => setIsResumeModalOpen(false)}
-            />
-          </Suspense>
-        )}
-
-        {enableTelemetry && (
-          <Suspense fallback={null}>
-            <VercelTelemetry />
-          </Suspense>
-        )}
       </div>
-    </ThemeProvider>
+    </BrowserRouter>
   );
 }
+
+export default App;
