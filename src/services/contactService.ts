@@ -6,15 +6,10 @@ export interface ContactFormPayload {
   honeypot: string;
 }
 
-function getContactEndpoint(): string {
-  const configured = import.meta.env.VITE_CONTACT_API_URL?.trim();
-  return configured || "/api/contact";
-}
-
 export async function submitContactForm(
   formData: ContactFormPayload
 ): Promise<{ message: string }> {
-  const response = await fetch(getContactEndpoint(), {
+  const response = await fetch("/api/contact", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -23,7 +18,6 @@ export async function submitContactForm(
     body: JSON.stringify(formData),
   });
 
-  // Static hosting without an attached serverless route returns HTML (index.html rewrite).
   const contentType = response.headers.get("content-type");
   let data: { message?: string };
 
@@ -31,7 +25,7 @@ export async function submitContactForm(
     data = await response.json();
   } else {
     throw new Error(
-      "Contact API endpoint is not configured for this host yet. Please use direct email or social channels above."
+      "Contact API endpoint is currently unavailable. Please email digvijayvaghelaa04@gmail.com directly."
     );
   }
 

@@ -24,11 +24,3 @@ declare module '*.webp' {
   const src: string;
   export default src;
 }
-
-interface ImportMetaEnv {
-  readonly VITE_CONTACT_API_URL?: string;
-}
-
-interface ImportMeta {
-  readonly env: ImportMetaEnv;
-}

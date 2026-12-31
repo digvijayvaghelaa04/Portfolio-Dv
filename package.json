@@ -5,7 +5,6 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "build:lambda": "node scripts/build-lambda.mjs",
     "dev": "vite",
     "typecheck": "tsc --noEmit"
   },
