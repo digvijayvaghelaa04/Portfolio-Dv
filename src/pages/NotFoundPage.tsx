@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { SITE_AUTHOR } from "../data/siteData";
+import { SITE_AUTHOR } from "../data/portfolioContent";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
 export const NotFoundPage: React.FC = () => {

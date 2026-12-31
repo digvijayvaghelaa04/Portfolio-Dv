@@ -1,36 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { NAV_LINKS, SITE_AUTHOR } from "../../data/siteData";
+import { NAV_LINKS, SITE_AUTHOR } from "../../data/portfolioContent";
 import { LogoMark } from "../graphics/LogoMark";
-import { MoonIcon, SunIcon } from "../graphics/ArrowIcons";
 
 export const Header: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof document === "undefined") return false;
-    return document.documentElement.getAttribute("data-theme") === "dark";
-  });
   const location = useLocation();
-
-  const toggleTheme = () => {
-    const nextDark = !isDark;
-    setIsDark(nextDark);
-    if (nextDark) {
-      document.documentElement.setAttribute("data-theme", "dark");
-      try {
-        localStorage.setItem("dv-portfolio-theme", "dark");
-      } catch {
-        // Ignore storage write restrictions
-      }
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-      try {
-        localStorage.setItem("dv-portfolio-theme", "light");
-      } catch {
-        // Ignore storage write restrictions
-      }
-    }
-  };
 
   useEffect(() => {
     setMenuOpen(false);
@@ -51,11 +26,7 @@ export const Header: React.FC = () => {
       return location.pathname === "/designer" || location.pathname === "/design";
     }
     if (to === "/developer") {
-      return (
-        location.pathname === "/developer" ||
-        location.pathname.startsWith("/developer/") ||
-        location.pathname === "/development"
-      );
+      return location.pathname === "/developer" || location.pathname === "/development";
     }
     if (to === "/portfolio") {
       return location.pathname === "/portfolio" || location.pathname === "/about";
@@ -86,30 +57,18 @@ export const Header: React.FC = () => {
           ))}
         </nav>
 
-        <div className="header-actions-right">
-          <button
-            type="button"
-            className="theme-toggle-btn"
-            onClick={toggleTheme}
-            aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-            title={isDark ? "Switch to light theme" : "Switch to dark theme"}
-          >
-            {isDark ? <SunIcon size={16} /> : <MoonIcon size={16} />}
-          </button>
-
-          <button
-            type="button"
-            className={`hamburger-btn ${menuOpen ? "is-open" : ""}`}
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav-drawer"
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            <span />
-            <span />
-            <span />
-          </button>
-        </div>
+        <button
+          type="button"
+          className={`hamburger-btn ${menuOpen ? "is-open" : ""}`}
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-nav-drawer"
+          onClick={() => setMenuOpen((prev) => !prev)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
       </div>
 
       <div

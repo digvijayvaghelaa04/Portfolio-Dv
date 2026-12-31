@@ -93,8 +93,8 @@ export const HomePage: React.FC = () => {
               <div className="home-showcase-media">
                 <img
                   src={HOME_LOGO_SHOWCASE.image}
-                  width={900}
-                  height={900}
+                  width={HOME_LOGO_SHOWCASE.width}
+                  height={HOME_LOGO_SHOWCASE.height}
                   loading="eager"
                   decoding="async"
                   alt={HOME_LOGO_SHOWCASE.title}
@@ -126,8 +126,8 @@ export const HomePage: React.FC = () => {
                   src={featuredDev.image}
                   srcSet={featuredDev.imageSrcSet}
                   sizes="96px"
-                  width={1280}
-                  height={800}
+                  width={featuredDev.imageWidth}
+                  height={featuredDev.imageHeight}
                   loading="eager"
                   decoding="async"
                   alt={`${featuredDev.title} — ${featuredDev.category}`}

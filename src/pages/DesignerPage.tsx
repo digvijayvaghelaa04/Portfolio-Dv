@@ -101,6 +101,8 @@ export const DesignerPage: React.FC = () => {
           src={item.image}
           srcSet={item.imageSrcSet}
           sizes="(max-width: 767px) 46vw, 320px"
+          width={item.width}
+          height={item.height}
           alt={`${item.title} — ${item.category}`}
           loading="lazy"
           decoding="async"
@@ -178,6 +180,8 @@ export const DesignerPage: React.FC = () => {
             >
               <img
                 src={currentSlide.image}
+                width={currentSlide.width}
+                height={currentSlide.height}
                 loading="eager"
                 decoding="async"
                 alt={currentSlide.title}
@@ -437,6 +441,8 @@ export const DesignerPage: React.FC = () => {
             >
               <img
                 src={selectedItem.image}
+                width={selectedItem.width}
+                height={selectedItem.height}
                 alt={selectedItem.title}
                 style={{
                   width: "100%",

@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
-import { NAV_LINKS, SITE_AUTHOR } from "../../data/siteData";
+import { NAV_LINKS, SITE_AUTHOR } from "../../data/portfolioContent";
 import { ChevronUpIcon } from "../graphics/ArrowIcons";
 
 export const Footer: React.FC = () => {
@@ -15,11 +15,7 @@ export const Footer: React.FC = () => {
       return location.pathname === "/designer" || location.pathname === "/design";
     }
     if (to === "/developer") {
-      return (
-        location.pathname === "/developer" ||
-        location.pathname.startsWith("/developer/") ||
-        location.pathname === "/development"
-      );
+      return location.pathname === "/developer" || location.pathname === "/development";
     }
     if (to === "/portfolio") {
       return location.pathname === "/portfolio" || location.pathname === "/about";

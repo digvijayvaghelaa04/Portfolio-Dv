@@ -310,21 +310,20 @@ export const SplitHero: React.FC = () => {
           id="coder-bg"
           className="hero-bg-layer is-coder"
           style={{
-            opacity: entered ? coderOpacity * 0.55 : 0,
+            opacity: entered ? coderOpacity * 0.45 : 0,
             transform: `translateX(${bgParallaxX}px)`,
             transition: entered ? "none" : "opacity 0.9s ease 0.2s",
             fontFamily: "var(--font-mono)",
-            fontSize: "1.4rem",
+            fontSize: "1.25rem",
             lineHeight: 1.55,
-            color: "#888888",
+            color: "#8a8a8a",
             textAlign: "right",
-            padding: "2.4rem 3.2rem 0 0",
+            padding: "2rem 0 0 0",
           }}
         >
           <div>&lt;App /&gt;</div>
           <div>FastAPI &middot; Python</div>
-          <div>class=&quot;full-stack&quot;&gt;</div>
-          <div style={{ fontSize: "2.1rem", fontWeight: 600, color: "#666666" }}>
+          <div style={{ fontSize: "1.75rem", fontWeight: 600, color: "#6e6e6e" }}>
             React &middot; TS
           </div>
           <div>Firebase &amp; REST</div>
@@ -355,7 +354,7 @@ export const SplitHero: React.FC = () => {
             height={900}
             loading="eager"
             decoding="async"
-            alt="Digvijay Vaghela illustrated designer portrait"
+            alt="Digvijay Vaghela editorial designer portrait"
             style={{
               position: "absolute",
               left: "50%",

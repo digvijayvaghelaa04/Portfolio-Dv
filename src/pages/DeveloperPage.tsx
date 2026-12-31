@@ -203,6 +203,7 @@ export const DeveloperPage: React.FC = () => {
                   <div
                     className="dev-showcase-media"
                     style={{
+                      aspectRatio: project.imageAspect || "16 / 10",
                       backgroundColor: project.imageBg || "#f4f5f7",
                     }}
                   >
@@ -210,8 +211,8 @@ export const DeveloperPage: React.FC = () => {
                       src={project.image}
                       srcSet={project.imageSrcSet}
                       sizes="(max-width: 829px) 94vw, 560px"
-                      width={1280}
-                      height={800}
+                      width={project.imageWidth}
+                      height={project.imageHeight}
                       alt={`${project.title} — ${project.category}`}
                       loading={idx === 0 ? "eager" : "lazy"}
                       decoding="async"

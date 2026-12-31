@@ -61,6 +61,7 @@ export function useDocumentTitle(
   useEffect(() => {
     document.title = title;
 
+    const isNoIndex = robots.toLowerCase().includes("noindex");
     const resolvedPath =
       canonicalPath !== undefined
         ? canonicalPath
@@ -71,7 +72,12 @@ export function useDocumentTitle(
     const canonicalUrl =
       normalizedPath === "/" ? `${SITE_BASE_URL}/` : `${SITE_BASE_URL}${normalizedPath}`;
 
-    upsertCanonical(canonicalUrl);
+    if (isNoIndex) {
+      document.querySelector('link[rel="canonical"]')?.remove();
+    } else {
+      upsertCanonical(canonicalUrl);
+    }
+
     upsertMeta("name", "robots", robots);
 
     if (description) {
@@ -82,7 +88,7 @@ export function useDocumentTitle(
 
     upsertMeta("property", "og:title", title);
     upsertMeta("property", "og:type", ogType);
-    upsertMeta("property", "og:url", canonicalUrl);
+    upsertMeta("property", "og:url", isNoIndex ? `${SITE_BASE_URL}/` : canonicalUrl);
     upsertMeta("property", "og:site_name", SITE_NAME);
     upsertMeta("property", "og:image", SITE_OG_IMAGE);
     upsertMeta("name", "twitter:title", title);
